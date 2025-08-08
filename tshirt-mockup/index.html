@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T‑Shirt Mockup Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h1 class="app-title">T‑Shirt Mockup</h1>
+        <section class="control-group">
+          <label class="label">Shirt color</label>
+          <input type="color" id="shirtColor" value="#ffffff" />
+        </section>
+
+        <section class="control-group">
+          <label class="label">Upload graphic</label>
+          <input type="file" id="imageUploader" accept="image/*" />
+          <button id="addSample" class="btn btn-secondary">Add sample logo</button>
+        </section>
+
+        <section class="control-group">
+          <label class="label">Add text</label>
+          <input type="text" id="textInput" placeholder="Your text" />
+          <div class="row">
+            <select id="fontFamily">
+              <option value="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">Inter (default)</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Times New Roman', Times, serif">Times New Roman</option>
+              <option value="Impact, Charcoal, sans-serif">Impact</option>
+              <option value="'Courier New', Courier, monospace">Courier New</option>
+            </select>
+            <input type="number" id="fontSize" min="8" max="200" step="1" value="48" />
+          </div>
+          <div class="row">
+            <label class="sub">Fill</label>
+            <input type="color" id="textFill" value="#111111" />
+            <label class="sub">Stroke</label>
+            <input type="color" id="textStroke" value="#000000" />
+            <input type="number" id="textStrokeWidth" min="0" max="10" step="1" value="0" />
+          </div>
+          <button id="addText" class="btn">Add text</button>
+        </section>
+
+        <section class="control-group">
+          <label class="label">Selection</label>
+          <div class="row">
+            <button id="bringForward" class="btn btn-secondary">Bring forward</button>
+            <button id="sendBackward" class="btn btn-secondary">Send backward</button>
+          </div>
+          <div class="row">
+            <button id="duplicate" class="btn btn-secondary">Duplicate</button>
+            <button id="delete" class="btn btn-danger">Delete</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <label class="label">Export</label>
+          <div class="row">
+            <select id="exportScale">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+              <option value="3">3x</option>
+            </select>
+            <button id="exportPng" class="btn btn-primary">Download PNG</button>
+          </div>
+        </section>
+
+        <footer class="footer">Drag to move, corners to scale, top handle to rotate. Click outside to deselect.</footer>
+      </aside>
+
+      <main class="stage">
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="900" height="1100"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

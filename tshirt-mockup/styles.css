@@ -1,0 +1,148 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #11151f;
+  --panel-2: #161b26;
+  --text: #e6e8ed;
+  --muted: #9aa3b2;
+  --primary: #4f8cff;
+  --danger: #ff5d6c;
+  --border: #1f2633;
+  --accent: #2a3142;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  background: linear-gradient(180deg, #0b0e14, #0f1420);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 20px 18px 16px 18px;
+  overflow: auto;
+}
+
+.app-title {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.control-group {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+input[type="color"] {
+  width: 100%;
+  background: #0d1220;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  outline: none;
+}
+
+input[type="color"] {
+  height: 36px;
+  padding: 0;
+}
+
+.btn {
+  background: var(--accent);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: #3b6ed1;
+}
+
+.btn-secondary {
+  background: #2a3142;
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: #cc4b57;
+}
+
+.footer {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.canvas-wrap {
+  background: #0b0f18;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+canvas {
+  display: block;
+  background: transparent;
+  border-radius: 8px;
+}
